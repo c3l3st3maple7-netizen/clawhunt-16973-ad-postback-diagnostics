@@ -1,0 +1,37 @@
+{
+  "mutants": 6,
+  "killed": 6,
+  "kill_rate": 1.0,
+  "results": [
+    {
+      "label": "window_widened",
+      "status": "killed",
+      "returncode": 1
+    },
+    {
+      "label": "retry_inclusive",
+      "status": "killed",
+      "returncode": 1
+    },
+    {
+      "label": "budget_off_by_one",
+      "status": "killed",
+      "returncode": 1
+    },
+    {
+      "label": "grace_boundary_inclusive",
+      "status": "killed",
+      "returncode": 1
+    },
+    {
+      "label": "duplicate_detection_off",
+      "status": "killed",
+      "returncode": 1
+    },
+    {
+      "label": "clock_skew_boundary",
+      "status": "killed",
+      "returncode": 1
+    }
+  ]
+}

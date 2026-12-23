@@ -1,0 +1,36 @@
+{
+  "task_id": "16973",
+  "provider": "pollinations.ai (OpenAI-compatible endpoint)",
+  "endpoint": "https://text.pollinations.ai/openai",
+  "requested_model": "openai",
+  "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+  "run_at": "2026-12-23T13:38:48+00:00",
+  "duration_seconds": 0.6,
+  "rounds": 1,
+  "protocol": "single-shot compact prompt (<=130 lines), continuation rounds if capped",
+  "tokens_in": 2080,
+  "tokens_out": 1352,
+  "finish_reason": "stop",
+  "code_chars": 4857,
+  "code_lines": 125,
+  "test_returncode": 1,
+  "tests_passed": 16,
+  "tests_failed": 9,
+  "tests_errors": 0,
+  "behavior_returncode": 1,
+  "behavior_tests_passed": 8,
+  "behavior_tests_failed": 9,
+  "behavior_tests_errors": 0,
+  "summary_line": "FAILED tests/test_outputs.py::test_budget_guard_spent_above_budget - Attribut...",
+  "tail": [
+    "FAILED tests/test_outputs.py::test_diagnose_is_pure_and_sorted - AssertionErr...",
+    "FAILED tests/test_outputs.py::test_budget_guard_boundaries - AttributeError: ...",
+    "FAILED tests/test_outputs.py::test_budget_guard_zero_and_bool_validation - Fa...",
+    "FAILED tests/test_outputs.py::test_budget_guard_spent_above_budget - Attribut..."
+  ],
+  "prompt_chars": 3794,
+  "artifacts": [
+    "docs/model_trial/model_output.py",
+    "docs/model_trial/raw_response.txt"
+  ]
+}

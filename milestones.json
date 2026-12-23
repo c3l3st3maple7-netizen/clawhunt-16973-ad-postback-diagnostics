@@ -1,0 +1,80 @@
+{
+  "task_id": "16973",
+  "title": "广告投放回传故障诊断与恢复：归因诊断树、补偿重放与预算刹车",
+  "estimate_hours": 18,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "环境与规格骨架",
+      "depends_on": [],
+      "checkpoint": "task.yaml / instruction.md / validate_structure.py 通过",
+      "check": "python3 scripts/validate_structure.py",
+      "est_minutes": 90
+    },
+    {
+      "id": "M2",
+      "name": "点击-转化归因诊断",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "MISSING_CONVERSION / UNATTRIBUTED / CLOCK_SKEW 三类判断精确",
+      "check": "pytest tests/test_outputs.py -k 'attribution or skew' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M3",
+      "name": "归因窗口与回传分类",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "7 天窗口边界通过/超窗拒绝、重复回传与耗尽分类正确",
+      "check": "pytest tests/test_outputs.py -k 'window or postback' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M4",
+      "name": "补偿重放与幂等",
+      "depends_on": [
+        "M3"
+      ],
+      "checkpoint": "plan_replay 幂等且只含可重试项、apply_replay 累加 attempts",
+      "check": "pytest tests/test_outputs.py -k 'replay' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M5",
+      "name": "预算刹车",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "预算边界 == 允许、超支拒绝、非法预算抛错",
+      "check": "pytest tests/test_outputs.py -k 'budget' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M6",
+      "name": "判分测试、变异、审计与文档",
+      "depends_on": [
+        "M4",
+        "M5"
+      ],
+      "checkpoint": "空提交失败、参考解通过、6/6 变异被杀、遥测字段齐全、反作弊审计 7/7、ruff/mypy 0",
+      "check": "sh scripts/run.sh",
+      "est_minutes": 150
+    }
+  ],
+  "telemetry": {
+    "fields": [
+      "milestone_id",
+      "timestamp",
+      "started_at",
+      "finished_at",
+      "wait_ms",
+      "tokens_in",
+      "tokens_out",
+      "agent_turns"
+    ],
+    "log_path": "docs/run-telemetry.jsonl",
+    "note": "每个里程碑记录开始/结束时间戳、等待时长(wait_ms)与 token 用量；缺失任一字段检查点判失败。"
+  }
+}
